@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Dire International Hotel - Premium Breakfast Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0f0a 0%, #2c1810 50%, #1a0f0a 100%);
+            font-family: 'Poppins', sans-serif;
+            padding: 40px 20px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 40%, rgba(230,126,34,0.08) 1px, transparent 1px),
+                radial-gradient(circle at 80% 70%, rgba(245,197,66,0.06) 1px, transparent 1px);
+            background-size: 40px 40px, 60px 60px;
+            pointer-events: none;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-40px); }
+        }
+
+        /* Scroll Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Main Menu Container */
+        .premium-menu {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(255,254,247,0.98);
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(230,126,34,0.3);
+            position: relative;
+            backdrop-filter: blur(2px);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero-luxury {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, 
+                rgba(44,24,16,0.75) 0%,
+                rgba(26,15,10,0.6) 100%),
+                url('images/hotel.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow: hidden;
+        }
+
+        .hero-luxury::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(245,197,66,0.05) 0px,
+                rgba(245,197,66,0.05) 2px,
+                transparent 2px,
+                transparent 8px
+            );
+            animation: shine 20s linear infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .hero-luxury::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, 
+                #f5c542, 
+                #e67e22, 
+                #f5c542, 
+                #e67e22,
+                #f5c542);
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .logo-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 2;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .logo-wrapper {
+            display: inline-block;
+            background: linear-gradient(135deg, 
+                rgba(255,255,255,0.98) 0%,
+                rgba(255,250,240,0.95) 100%);
+            padding: 30px 60px;
+            border-radius: 150px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 0 2px rgba(230,126,34,0.3);
+            animation: fadeInUp 0.8s ease;
+            transition: all 0.3s ease;
+        }
+
+        .logo-wrapper:hover {
+            transform: scale(1.02);
+            box-shadow: 0 30px 60px rgba(230,126,34,0.3);
+        }
+
+        .logo-img {
+            width: 100px;
+            height: auto;
+            display: inline-block;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2));
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .hotel-name-gold {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2c1810 0%, #e67e22 50%, #f5c542 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 4px;
+            margin-top: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hotel-tagline {
+            color: #e67e22;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* Menu Header */
+        .menu-header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, 
+                rgba(255,254,247,1) 0%,
+                rgba(255,252,245,0.95) 100%);
+            position: relative;
+        }
+
+        .menu-header h1 {
+            font-size: 4.5rem;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #2c1810 0%, #e67e22 70%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 5px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .menu-header h1:before,
+        .menu-header h1:after {
+            content: '✦';
+            color: #e67e22;
+            font-size: 2.5rem;
+            margin: 0 20px;
+            opacity: 0.8;
+            display: inline-block;
+            animation: pulse 2s ease infinite;
+        }
+
+        .menu-subtitle {
+            color: #b87c4f;
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        .gold-divider {
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #e67e22, #f5c542, #e67e22, transparent);
+            margin: 25px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Menu Content */
+        .menu-content {
+            padding: 40px 60px 60px;
+            background: linear-gradient(135deg, 
+                rgba(255,254,247,0.95) 0%,
+                rgba(255,252,245,0.9) 100%);
+        }
+
+        /* Category Sections */
+        .category-section {
+            margin-bottom: 70px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .category-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2c1810 0%, #e67e22 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            border-left: 6px solid #e67e22;
+            padding-left: 25px;
+            margin-bottom: 40px;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+        }
+
+        .category-title i {
+            margin-right: 15px;
+            font-size: 2rem;
+        }
+
+        /* Food Grid */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 35px;
+        }
+
+        /* Food Cards */
+        .food-card {
+            background: linear-gradient(135deg, #ffffff 0%, #fffef7 100%);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(44,24,16,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 1px solid rgba(230,126,34,0.15);
+            position: relative;
+        }
+
+        .food-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #e67e22, #f5c542);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .food-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .food-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(230,126,34,0.2);
+            border-color: rgba(230,126,34,0.4);
+        }
+
+        .food-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #fef7ed, #fff5ec);
+        }
+
+        .food-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .food-card:hover .food-image img {
+            transform: scale(1.1);
+        }
+
+        /* Food Badges */
+        .food-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #e67e22, #f5c542);
+            color: #2c1810;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .food-card:hover .food-badge {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #f5c542, #e67e22);
+        }
+
+        .food-badge.vegan {
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+            color: white;
+        }
+
+        .food-badge.popular {
+            background: linear-gradient(135deg, #d35400, #e67e22);
+            color: white;
+        }
+
+        .food-info {
+            padding: 25px;
+        }
+
+        .food-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .food-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c1810;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .food-price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e67e22, #f5c542);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            padding: 4px 14px;
+            border-radius: 30px;
+            position: relative;
+        }
+
+        .food-price::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: #e67e22;
+            transition: width 0.3s ease;
+        }
+
+        .food-card:hover .food-price::after {
+            width: 80%;
+        }
+
+        .food-description {
+            font-size: 0.9rem;
+            color: #6b5a4a;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .food-ingredients {
+            font-size: 0.78rem;
+            color: #a8927a;
+            border-top: 1px dashed rgba(230,126,34,0.25);
+            padding-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .food-ingredients i {
+            color: #e67e22;
+            font-size: 0.85rem;
+        }
+
+        /* Info Bar */
+        .info-bar {
+            background: linear-gradient(135deg, 
+                rgba(44,24,16,0.05) 0%,
+                rgba(230,126,34,0.08) 100%);
+            border-radius: 30px;
+            padding: 30px 40px;
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            border: 1px solid rgba(230,126,34,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .info-bar:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(230,126,34,0.1);
+        }
+
+        .timing {
+            font-size: 1rem;
+        }
+
+        .timing strong {
+            color: #2c1810;
+            font-size: 1.15rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .timing span {
+            background: linear-gradient(135deg, #e67e22, #f5c542);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .quality-badges {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .quality-badge {
+            background: linear-gradient(135deg, #fff, #fef7ed);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #e67e22;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border: 1px solid rgba(230,126,34,0.2);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .quality-badge:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #e67e22, #f5c542);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a0f0a 0%, #2c1810 100%);
+            color: white;
+            padding: 50px 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(245,197,66,0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #f5c542;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-3px);
+            color: #e67e22;
+        }
+
+        .contact-item i {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover i {
+            transform: scale(1.2);
+        }
+
+        .thankyou {
+            font-size: 1.3rem;
+            font-family: 'Playfair Display', serif;
+            margin: 25px 0 12px;
+            background: linear-gradient(135deg, #f5c542, #e67e22);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        .address {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26,15,10,0.98), rgba(44,24,16,0.98));
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .lightbox-img {
+            max-width: 85%;
+            max-height: 80%;
+            object-fit: contain;
+            border-radius: 25px;
+            border: 4px solid #f5c542;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .lightbox-caption {
+            color: #f5c542;
+            margin-top: 25px;
+            font-size: 1.3rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            color: #f5c542;
+            font-size: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-lightbox:hover {
+            color: #e67e22;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        /* Print Button */
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #e67e22, #f5c542);
+            color: #2c1810;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 100;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(230,126,34,0.5);
+            background: linear-gradient(135deg, #f5c542, #e67e22);
+        }
+
+        .print-btn i {
+            font-size: 1.2rem;
+        }
+
+        /* Scroll Reveal Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .print-btn {
+                display: none;
+            }
+            .premium-menu {
+                box-shadow: none;
+            }
+            .hero-luxury {
+                background-attachment: scroll;
+            }
+            .food-card {
+                break-inside: avoid;
+            }
+            .scroll-reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 850px) {
+            body {
+                padding: 20px 10px;
+            }
+            .menu-header h1 {
+                font-size: 2.2rem;
+            }
+            .menu-header h1:before,
+            .menu-header h1:after {
+                display: none;
+            }
+            .menu-content {
+                padding: 20px;
+            }
+            .food-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            .hero-luxury {
+                height: 350px;
+                background-attachment: scroll;
+            }
+            .logo-img {
+                width: 60px;
+            }
+            .hotel-name-gold {
+                font-size: 1.3rem;
+            }
+            .logo-wrapper {
+                padding: 20px 35px;
+            }
+            .info-bar {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px;
+            }
+            .footer {
+                padding: 30px 20px;
+            }
+            .contact-info {
+                gap: 25px;
+            }
+            .category-title {
+                font-size: 1.6rem;
+            }
+            .print-btn {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="premium-menu">
+    <!-- Hero Section -->
+    <div class="hero-luxury">
+        <div class="logo-container">
+            <div class="logo-wrapper">
+                <img src="images/logo.png" alt="Dire International Hotel Logo" class="logo-img">
+                <div class="hotel-name-gold">DIRE INTERNATIONAL HOTEL</div>
+                <div class="hotel-tagline">✦ Where Comfort Meets Hospitality ✦</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Header -->
+    <div class="menu-header">
+        <h1>BREAKFAST MENU</h1>
+        <div class="menu-subtitle">A perfect start to your beautiful day</div>
+        <div class="gold-divider"></div>
+    </div>
+
+    <!-- Menu Content -->
+    <div class="menu-content">
+        
+        <!-- Western Breakfast Section -->
+        <div class="category-section scroll-reveal">
+            <div class="category-title">
+                <i class="fas fa-globe-americas"></i> Western Delights
+            </div>
+            <div class="food-grid">
+                
+                <div class="food-card" onclick="openLightbox('images/cheese-omelet.jpg', '🧀 Cheese Omelet')">
+                    <div class="food-image">
+                        <img src="images/cheese-omelet.jpg" alt="Cheese Omelet">
+                        <div class="food-badge popular"><i class="fas fa-star"></i> Popular</div>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-header">
+                            <span class="food-name"><i class="fas fa-cheese"></i> Cheese Omelet</span>
+                            <span class="food-price">ETB 316</span>
+                        </div>
+                        <div class="food-description">Fresh eggs folded with melted cheddar cheese and sautéed vegetables.</div>
+                        <div class="food-ingredients">
+                            <i class="fas fa-utensils"></i> Eggs, cheddar cheese, butter, onions, tomatoes, green peppers
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-card" onclick="openLightbox('images/spinach-omelet.jpg', '🌿 Spinach Omelet')">
+                    <div class="food-image">
+                        <img src="images/spinach-omelet.jpg" alt="Spinach Omelet">
+                    </div>
+                    <div class="food-info">
+                        <div class="food-header">
+                            <span class="food-name"><i class="fas fa-leaf"></i> Spinach Omelet</span>
+                            <span class="food-price">ETB 272</span>
+                        </div>
+                        <div class="food-description">Fluffy eggs cooked with fresh spinach and garden vegetables.</div>
+                        <div class="food-ingredients">
+                            <i class="fas fa-utensils"></i> Eggs, fresh spinach, onions, tomatoes, butter, salt & pepper
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-card" onclick="openLightbox('images/pancake.jpg', '🥞 Pancake')">
+                    <div class="food-image">
+                        <img src="images/pancake.jpg" alt="Pancake">
+                        <div class="food-badge"><i class="fas fa-heart"></i> Sweet Treat</div>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-header">
+                            <span class="food-name"><i class="fas fa-cake"></i> Pancake</span>
+                            <span class="food-price">ETB 288</span>
+                        </div>
+                        <div class="food-description">Soft and fluffy homemade pancakes served with honey or syrup.</div>
+                        <div class="food-ingredients">
+                            <i class="fas fa-utensils"></i> Wheat flour, milk, eggs, sugar, baking powder, butter, vanilla
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-card" onclick="openLightbox('images/teff-pancake.jpg', '🌾 Teff Pancake')">
+                    <div class="food-image">
+                        <img src="images/teff-pancake.jpg" alt="Teff Pancake">
+                        <div class="food-badge"><i class="fas fa-seedling"></i> Gluten-Free</div>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-header">
+                            <span class="food-name"><i class="fas fa-wheat-alt"></i> Teff Pancake</span>
+                            <span class="food-price">ETB 277</span>
+                        </div>
+                        <div class="food-description">Nutritious teff-based pancakes with a unique Ethiopian touch.</div>
+                        <div class="food-ingredients">
+                            <i class="fas fa-utensils"></i> Teff flour, eggs, milk, butter, honey, baking powder
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-card" onclick="openLightbox('images/oatmeal.jpg', '🥣 Oatmeal')">
+                    <div class="food-image">
+                        <img src="images/oatmeal.jpg" alt="Oatmeal">
+                        <div class="food-badge"><i class="fas fa-apple-alt"></i> Healthy Choice</div>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-header">
+                            <span class="food-name"><i class="fas fa-mortar-board"></i> Oatmeal</span>
+                            <span class="food-price">ETB 320</span>
+                        </div>
+                        <div class="food-description">Warm rolled oats prepared with milk and topped with seasonal fruits.</div>
+                        <div class="food-ingredients">
+                            <i class="fas fa-utensils"></i> Rolled oats, milk, honey, cinnamon, seasonal fruits
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-card" onclick="openLightbox('images/continental.jpg', '🍳 Continental Breakfast')">
+                    <div class="food-image">
+                        <img src="images/continental.jpg" alt="Continental Breakfast">
+                        <div class="food-badge popular"><i class="fas fa-trophy"></i> Best Value</div>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-header">
+                            <span class="food-name"><i class="fas fa-egg"></i> Continental Breakfast</span>
+                            <span class="food-price">ETB 500</span>
+                        </div>
+                        <div class="food-description">Eggs, toast, butter, jam, fresh fruits, and your choice of tea or coffee.</div>
+                        <div class="food-ingredients">
+                            <i class="fas fa-utensils"></i> Eggs, toast, butter, jam, fresh fruits, sausages, tea/coffee
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ethiopian Specialties Section -->
+        <div class="category-section scroll-reveal">
+            <div class="category-title">
+                <i class="fas fa-flag-checkered"></i> Ethiopian Specialties
+            </div>
+            <div class="food-grid">
+                
+                <div class="food-card" onclick="openLightbox('images/quanta-firfir.jpg', '🥩 Quanta Firfir - Traditional Ethiopian Dish')">
+                    <div class="food-image">
+                        <img src="images/quanta-firfir.jpg" alt="Quanta Firfir">
+                        <div class="food-badge popular"><i class="fas fa-crown"></i> Traditional</div>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-header">
+                            <span class="food-name"><i class="fas fa-drumstick-bite"></i> Quanta Firfir</span>
+                            <span class="food-price">ETB 420</span>
+                        </div>
+                        <div class="food-description">Traditional injera mixed with spiced dried beef and berbere sauce.</div>
+                        <div class="food-ingredients">
+                            <i class="fas fa-utensils"></i> Injera, dried seasoned beef (quanta), berbere, onions, garlic, niter kibbeh
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-card" onclick="openLightbox('images/tibs-firfir.jpg', '🍖 Tibs Firfir')">
+                    <div class="food-image">
+                        <img src="images/tibs-firfir.jpg" alt="Tibs Firfir">
+                        <div class="food-badge"><i class="fas fa-pepper-hot"></i> Spicy</div>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-header">
+                            <span class="food-name"><i class="fas fa-utensil-spoon"></i> Tibs Firfir</span>
+                            <span class="food-price">ETB 450</span>
+                        </div>
+                        <div class="food-description">Injera tossed with sautéed beef tibs, vegetables, and Ethiopian spices.</div>
+                        <div class="food-ingredients">
+                            <i class="fas fa-utensils"></i> Injera, sautéed beef tibs, onions, tomatoes, berbere, garlic, niter kibbeh
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-card" onclick="openLightbox('images/fasting-firfir.jpg', '🌿 Fasting Firfir - Vegan Ethiopian Dish')">
+                    <div class="food-image">
+                        <img src="images/fasting-firfir.jpg" alt="Fasting Firfir">
+                        <div class="food-badge vegan"><i class="fas fa-seedling"></i> Vegan</div>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-header">
+                            <span class="food-name"><i class="fas fa-carrot"></i> Fasting Firfir</span>
+                            <span class="food-price">ETB 320</span>
+                        </div>
+                        <div class="food-description">A flavorful vegan dish made with injera, berbere, and fresh vegetables.</div>
+                        <div class="food-ingredients">
+                            <i class="fas fa-utensils"></i> Injera, berbere, onions, tomatoes, garlic, vegetable oil, green peppers
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Bar -->
+        <div class="info-bar scroll-reveal">
+            <div class="timing">
+                <strong><i class="fas fa-clock"></i> BREAKFAST SERVED DAILY</strong>
+                <span>06:30 AM – 11:00 AM</span>
+            </div>
+            <div class="quality-badges">
+                <span class="quality-badge"><i class="fas fa-leaf"></i> FRESH INGREDIENTS</span>
+                <span class="quality-badge"><i class="fas fa-chef-hat"></i> EXPERT CHEFS</span>
+                <span class="quality-badge"><i class="fas fa-heartbeat"></i> HEALTHY & DELICIOUS</span>
+                <span class="quality-badge"><i class="fas fa-shield-alt"></i> HYGIENIC & SAFE</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="contact-info">
+            <div class="contact-item"><i class="fas fa-phone-alt"></i> +251 95 188 4677</div>
+            <div class="contact-item"><i class="fas fa-envelope"></i> evaschr@gmail.com</div>
+            <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Addis Ababa, Ethiopia</div>
+        </div>
+        <div class="thankyou">✦ THANK YOU FOR CHOOSING DIRE INTERNATIONAL HOTEL ✦</div>
+        <div class="address"><i class="fas fa-heart"></i> Quality you can taste — Made with passion, served with love <i class="fas fa-heart"></i></div>
+    </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
+    <img class="lightbox-img" id="lightboxImg" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<button class="print-btn" onclick="window.print();">
+    <i class="fas fa-print"></i> Print Menu / Save as PDF
+</button>
+
+<script>
+    // Lightbox functionality
+    function openLightbox(imageSrc, title) {
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        
+        lightbox.style.display = 'flex';
+        lightboxImg.src = imageSrc;
+        lightboxCaption.innerHTML = title;
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeLightbox() {
+        const lightbox = document.getElementById('lightbox');
+        lightbox.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    
+    // Close lightbox with ESC key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeLightbox();
+        }
+    });
+    
+    // Scroll Reveal Animation
+    const revealElements = document.querySelectorAll('.scroll-reveal');
+    
+    function checkReveal() {
+        revealElements.forEach(element => {
+            const elementTop = element.getBoundingClientRect().top;
+            const windowHeight = window.innerHeight;
+            
+            if (elementTop < windowHeight - 100) {
+                element.classList.add('revealed');
+            }
+        });
+    }
+    
+    // Initial check
+    checkReveal();
+    
+    // Check on scroll
+    window.addEventListener('scroll', checkReveal);
+    
+    // Add hover sound effect (optional - just for fun)
+    const cards = document.querySelectorAll('.food-card');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+        });
+    });
+</script>
+
+</body>
+</html>
